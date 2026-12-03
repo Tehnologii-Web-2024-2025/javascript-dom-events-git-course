@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survey Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Three.js is a module: this map tells the browser where to find it -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+  <script src="scripts/columns3d.js" defer></script>
+  <script src="scripts/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 id="title">Developer Survey</h1>
+    <form id="poll-form">
+      <input id="option-input" placeholder="Add an option" aria-label="New option">
+      <button type="submit">Add</button>
+    </form>
+  </header>
+  <div class="kpis">
+    <div class="kpi"><span>Responses</span><strong id="total">0</strong></div>
+    <div class="kpi"><span>Leader</span><strong id="leader-name">–</strong></div>
+    <div class="kpi"><span>Leader share</span><strong id="leader-share">–</strong></div>
+  </div>
+  <main>
+    <section>
+      <h2>Responses</h2>
+      <ul id="poll-list">
+        <li><span>JavaScript</span> <button class="vote" type="button">+1</button> <button class="delete" type="button">Delete</button></li>
+        <li><span>Python</span> <button class="vote" type="button">+1</button> <button class="delete" type="button">Delete</button></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Distribution
+        <select id="chart-type" aria-label="Chart type">
+          <option value="bar">Bar</option>
+          <option value="pie">Doughnut</option>
+          <option value="treemap">Treemap</option>
+        </select>
+      </h2>
+      <div id="chart" class="view" role="img" aria-label="Chart of responses"></div>
+    </section>
+    <section>
+      <h2>3D view</h2>
+      <div id="view3d" class="view" role="img" aria-label="3D columns of responses"></div>
+    </section>
+  </main>
+</body>
+</html>

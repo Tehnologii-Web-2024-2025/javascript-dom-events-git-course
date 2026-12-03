@@ -7,7 +7,6 @@ const poll = [
   { name: "C#", votes: 4 },
 ];
 
-// Step 1
 const form = document.querySelector("#poll-form");
 const input = document.querySelector("#option-input");
 const list = document.querySelector("#poll-list");
@@ -16,7 +15,6 @@ const leaderName = document.querySelector("#leader-name");
 const leaderShare = document.querySelector("#leader-share");
 const typeSelect = document.querySelector("#chart-type");
 
-// Step 2
 function createButton(className, text) {
   const button = document.createElement("button");
   button.type = "button";
@@ -55,7 +53,6 @@ function vote(index) {
   render();
 }
 
-// Step 3
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = input.value.trim();
@@ -65,7 +62,6 @@ form.addEventListener("submit", (event) => {
   render();
 });
 
-// Step 4
 list.addEventListener("click", (event) => {
   const li = event.target.closest("li");
   if (!li) return;
@@ -79,7 +75,6 @@ list.addEventListener("click", (event) => {
   render();
 });
 
-// Step 5
 const COLORS = ["#2D2D48", "#4F87A0", "#FF555E", "#E0A43A", "#81B0C5", "#7B6FA8", "#5F9E7F"];
 const chart = window.echarts?.init(document.querySelector("#chart")); // undefined when offline
 
@@ -109,12 +104,10 @@ function updateChart() {
   chart?.setOption(getOption(typeSelect.value));
 }
 
-// Step 6
 typeSelect.addEventListener("change", () => {
   chart?.clear();
   updateChart();
 });
 window.addEventListener("resize", () => chart?.resize());
 
-// Step 7: render() also calls draw3d
 render();
